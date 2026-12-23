@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "tayxvisuals",
+  "version": "1.1.0",
+  "name": "Tayx Visuals",
+  "description": "Hit Sounds, Kill-Effekte und Cosmetics. Keine Cheats.",
+  "environment": "client",
+  "entrypoints": { "client": ["de.tayx.visuals.TayxVisuals"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
