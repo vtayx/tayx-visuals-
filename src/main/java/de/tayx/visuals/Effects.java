@@ -2,7 +2,6 @@ package de.tayx.visuals;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
@@ -33,14 +32,16 @@ public final class Effects {
     }
 
     public static void playHitSound(MinecraftClient client) {
-        PositionedSoundInstance sound = switch (Config.sound) {
-            case 1 -> PositionedSoundInstance.ui(SoundEvents.ENTITY_ARROW_HIT_PLAYER, 1.0f);
-            case 2 -> PositionedSoundInstance.ui(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.2f);
-            case 3 -> PositionedSoundInstance.ui(SoundEvents.BLOCK_NOTE_BLOCK_PLING.value(), 1.6f);
-            case 4 -> PositionedSoundInstance.ui(SoundEvents.BLOCK_NOTE_BLOCK_BELL.value(), 1.4f);
-            default -> null;
-        };
-        if (sound != null) client.getSoundManager().play(sound);
+        ClientPlayerEntity player = client.player;
+        if (player == null) return;
+        // playSound(Sound, Lautstärke, Tonhöhe), nur für dich hörbar
+        switch (Config.sound) {
+            case 1 -> player.playSound(SoundEvents.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
+            case 2 -> player.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.2f);
+            case 3 -> player.playSound(SoundEvents.BLOCK_NOTE_BLOCK_PLING.value(), 1.0f, 1.6f);
+            case 4 -> player.playSound(SoundEvents.BLOCK_NOTE_BLOCK_BELL.value(), 1.0f, 1.4f);
+            default -> { }
+        }
     }
 
     public static void tick(MinecraftClient client) {
@@ -71,7 +72,7 @@ public final class Effects {
     private static void onKill(MinecraftClient client, LivingEntity target) {
         switch (Config.kill) {
             case 1 -> {
-                client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.0f));
+                if (client.player != null) client.player.playSound(SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.0f, 1.0f);
                 burst(target, ParticleTypes.END_ROD, 40, 0.25);
             }
             case 2 -> burst(target, ParticleTypes.TOTEM_OF_UNDYING, 80, 0.5);
